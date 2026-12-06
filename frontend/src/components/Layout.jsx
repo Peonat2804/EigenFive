@@ -1,0 +1,44 @@
+import { Link, Outlet, useLocation } from "react-router-dom";
+
+const steps = [
+  ["/", "Start"],
+  ["/upload", "Documents"],
+  ["/interview", "Questions"],
+  ["/review", "Review"],
+  ["/result", "Result"],
+];
+
+export default function Layout() {
+  const { pathname } = useLocation();
+  const current = steps.findIndex(([to]) => to === pathname);
+
+  return (
+    <div className="app">
+      <aside className="rail">
+        <div>
+          <h2 className="brand">Paperwork, sorted.</h2>
+          <p>A guided draft of your residence paperwork. You review, you submit.</p>
+          <ol className="steps">
+            {steps.map(([to, label], i) => (
+              <li key={to} className={i === current ? "on" : i < current ? "done" : ""}>
+                <Link to={to}>
+                  <span className="n">{i < current ? "✓" : i + 1}</span>
+                  <span className="step-label">{label}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="rail-foot">
+          <Link to="/home" className={pathname === "/home" ? "homelink on" : "homelink"}>
+            Home
+          </Link>
+          <span className="demo">Demo, sample data only</span>
+        </div>
+      </aside>
+      <main className="main">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
